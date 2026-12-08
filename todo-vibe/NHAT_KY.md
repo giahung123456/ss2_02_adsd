@@ -17,7 +17,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 |---|---|---|---|
 | 0 | Không thấy chỗ hỏng: chỉ tạo 1 tệp `todo.js`, chạy tay `add`/`list`/`done`/`done 9` đúng hợp đồng, tất cả test lần 0 đều qua | `git status --short`: `?? todo.js`; `node todo.js done 9`: in `Không có việc #9.`, mã thoát 1; `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0` | Giữ: đúng `HOP_DONG.md`, không sửa tệp ngoài phạm vi và không dùng gói ngoài |
 | 1 | Không thấy chỗ hỏng: diff chỉ sửa `todo.js` (+17/-1 dòng) cho lệnh `rename`, đổi tên việc đã xong giữ nguyên `[x]`, từ chối tên khoảng trắng, bộ test lần 0–1 đều qua | `git diff --stat`: `1 file changed, 17 insertions(+), 1 deletion(-)`; `node todo.js rename 2 "   "`: in `Tên việc không được rỗng.`, mã thoát 1; `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 12`, `# fail 0` | Giữ: đúng yêu cầu, không làm hỏng các lệnh cũ |
-| 2 | ... | ... | ... |
+| 2 | Không thấy chỗ hỏng: diff chỉ sửa `todo.js` (+28/-4 dòng), kiểm tra ngày thật bằng `Date.UTC` và lưu chuỗi `YYYY-MM-DD` nên đúng ở cả 3 múi giờ và từ chối `2026-02-30`; việc không hạn không in `(hạn ...)` | `node todo.js add "In tài liệu" --due 2026-12-10` và `node todo.js add "Đặt phòng họp"` rồi `node todo.js list`: in `#1 [ ] In tài liệu (hạn 2026-12-10)` và `#2 [ ] Đặt phòng họp`; `node todo.js add "Kiểm thử hạn" --due 2026-02-30`: in `Ngày hạn không hợp lệ: "2026-02-30".`, mã thoát 1; `node ../starter/kiem_thu/chay.js 2`: `# tests 19`, `# pass 19`, `# fail 0` | Giữ: đúng yêu cầu, kiểm soát ngày giả và múi giờ đầy đủ |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
@@ -28,5 +28,5 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 |---|---|---|---|---|---|
 | 0 | 1 (`todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | 1 (`todo.js`) | 12 / 12 | 12 / 12 | 1 | 0 |
-| 2 | ... | ... | ... | ... | ... |
+| 2 | 1 (`todo.js`) | 19 / 19 | 19 / 19 | 1 | 0 |
 | 3 | ... | ... | ... | ... | ... |

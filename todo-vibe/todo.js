@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"';
+const USAGE = 'Cách dùng: node todo.js add "<tên việc>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>"';
 
 function fail(message) {
   console.error(message);
@@ -39,10 +39,33 @@ function cleanTitle(raw) {
   return title;
 }
 
+function isValidDate(text) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || '');
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
 function handleAdd(args) {
-  const title = cleanTitle(args.join(' '));
+  const words = [...args];
+  let due = null;
+  const dueIndex = words.indexOf('--due');
+  if (dueIndex !== -1) {
+    due = words[dueIndex + 1];
+    if (due === undefined) {
+      fail('Thiếu ngày sau --due (dạng YYYY-MM-DD).');
+    }
+    if (!isValidDate(due)) {
+      fail(`Ngày hạn không hợp lệ: "${due}".`);
+    }
+    words.splice(dueIndex, 2);
+  }
+  const title = cleanTitle(words.join(' '));
   const data = loadData();
-  const task = { id: data.nextId, title, done: false };
+  const task = { id: data.nextId, title, done: false, due };
   data.tasks.push(task);
   data.nextId += 1;
   saveData(data);
@@ -58,7 +81,8 @@ function handleList() {
   const sorted = [...data.tasks].sort((a, b) => a.id - b.id);
   for (const task of sorted) {
     const box = task.done ? '[x]' : '[ ]';
-    console.log(`#${task.id} ${box} ${task.title}`);
+    const duePart = task.due ? ` (hạn ${task.due})` : '';
+    console.log(`#${task.id} ${box} ${task.title}${duePart}`);
   }
 }
 
