@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số>';
+const USAGE = 'Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"';
 
 function fail(message) {
   console.error(message);
@@ -74,6 +74,19 @@ function handleDone(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function handleRename(args) {
+  const id = parseId(args[0]);
+  const title = cleanTitle(args.slice(1).join(' '));
+  const data = loadData();
+  const task = data.tasks.find(t => t.id === id);
+  if (!task) {
+    fail(`Không có việc #${id}.`);
+  }
+  task.title = title;
+  saveData(data);
+  console.log(`Đã đổi tên #${task.id}: ${task.title}`);
+}
+
 function main() {
   const [command, ...args] = process.argv.slice(2);
   switch (command) {
@@ -85,6 +98,9 @@ function main() {
       break;
     case 'done':
       handleDone(args);
+      break;
+    case 'rename':
+      handleRename(args);
       break;
     default:
       fail(USAGE);
