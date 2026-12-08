@@ -2,11 +2,11 @@
 
 Mức AI: AI-2 (làm cùng gemini Code, ghi nhật ký).
 
-- Họ tên: ...
+- Họ tên: giahung123456
 - Lớp: ...
-- Bản gemini Code (`gemini --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Bản gemini Code (`gemini --version`): Antigravity (Gemini; chưa cài gemini CLI trên máy)
+- Chế độ đã dùng: Hỏi trước (Manual, kiểm diff và test từng chặng)
+- Ngày làm: 2026-12-08
 
 ## 1. Nhật ký
 
@@ -15,7 +15,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | Không thấy chỗ hỏng: chỉ tạo 1 tệp `todo.js`, chạy tay `add`/`list`/`done`/`done 9` đúng hợp đồng, tất cả test lần 0 đều qua | `git status --short`: `?? todo.js`; `node todo.js done 9`: in `Không có việc #9.`, mã thoát 1; `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0` | Giữ: đúng `HOP_DONG.md`, không sửa tệp ngoài phạm vi và không dùng gói ngoài |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
@@ -26,7 +26,7 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | 1 (`todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
